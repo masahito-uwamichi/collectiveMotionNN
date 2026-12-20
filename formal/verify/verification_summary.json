@@ -1,0 +1,238 @@
+{
+  "theorems": [
+    {
+      "theorem_id": "T-1",
+      "title": "SE(2) Equivariance of interactionModule_nonParametric_2Dsym",
+      "passed": true,
+      "detail": "Symbolic diff=0; numerical max_err(dr)=3.82e-15, max_err(v)=1.69e-15"
+    },
+    {
+      "theorem_id": "T-2",
+      "title": "Ground-Truth Mixed-Species SE(2) Equivariance (A_ext=0) & Breaking (A_ext!=0)",
+      "passed": true,
+      "detail": "Verified: J_CF, drp_cross, v equivariant; torque diff = A_ext*(cos(theta+alpha)-cos(theta))"
+    },
+    {
+      "theorem_id": "T-3",
+      "title": "Spring Potential E(2) Equivariance & Newton's 3rd Law",
+      "passed": true,
+      "detail": "Verified: F_ij + F_ji = 0 and Q*F(r_i, r_j) = F(Q*r_i+a, Q*r_j+a) for all Q in O(2)"
+    },
+    {
+      "theorem_id": "T-4",
+      "title": "Spring Model Energy Conservation/Dissipation & Momentum Decay",
+      "passed": true,
+      "detail": "Symbolic dH/dt = -gamma*sum(|v|^2), dP/dt = -gamma*P; RK4 rel energy drift=9.91e-13"
+    },
+    {
+      "theorem_id": "T-5",
+      "title": "Modified Bessel K_n Backward Identity & Screened Poisson Green's Function",
+      "passed": true,
+      "detail": "Symbolic exact for n=0..4 & -dG/dr = J_chem; SciPy FD max_rel_err=3.04e-10"
+    },
+    {
+      "theorem_id": "T-6",
+      "title": "J_CF Bounds, J_CIL Sign/Monotonicity, and thetaLoss Periodicity/Taylor Form",
+      "passed": true,
+      "detail": "Verified: J_CF in [0,1], J_CIL(r)=0 & dJ_CIL/dd<0, 1-cos(d)=2sin^2(d/2)=d^2/2+O(d^4)"
+    },
+    {
+      "theorem_id": "T-7",
+      "title": "Exact Jeffreys (Symmetrized Bernoulli KL) Divergence of pAndLogit2KLdiv",
+      "passed": true,
+      "detail": "Symbolic exact: (p0-p1)(l0-l1) = D_KL(p0||p1)+D_KL(p1||p0) >= 0; num max_err=1.60e-14"
+    },
+    {
+      "theorem_id": "T-8",
+      "title": "Periodic MIC Range/Cut-Locus Asymmetry & norm_dr Sign-Flip Symmetry",
+      "passed": true,
+      "detail": "Range (-L/2,L/2] verified; cut-locus witness d12=d21=10.0; norm_dr^2 exact symmetric"
+    },
+    {
+      "theorem_id": "T-9",
+      "title": "Ndata Reversibility, Batch ID Recovery, Dataset Bijection & Scaling Positivity",
+      "passed": true,
+      "detail": "All discrete index invariants verified; scalingLayer alpha_0=exp(-20)=2.061e-09"
+    }
+  ],
+  "model_checks": [
+    {
+      "model_name": "EdgeRefreshProtocol.tla",
+      "mode": "SPEC",
+      "states_explored": 376,
+      "transitions_explored": 4824,
+      "invariants_checked": [
+        "Inv_WrapperEdgesFresh",
+        "Inv_CachedEdgesFresh",
+        "Inv_ScoreNeverCorrupted",
+        "Inv_MultiBatchConsistency",
+        "Inv_ReturnScoreConsistency",
+        "Inv_ScoreMonotonicity",
+        "Inv_NoStickyForceUpdate",
+        "Inv_CleanAfterDelete"
+      ],
+      "violations": {}
+    },
+    {
+      "model_name": "EdgeRefreshProtocol.tla",
+      "mode": "IMPL",
+      "states_explored": 1230,
+      "transitions_explored": 15760,
+      "invariants_checked": [
+        "Inv_WrapperEdgesFresh",
+        "Inv_CachedEdgesFresh",
+        "Inv_ScoreNeverCorrupted",
+        "Inv_MultiBatchConsistency",
+        "Inv_ReturnScoreConsistency",
+        "Inv_ScoreMonotonicity",
+        "Inv_NoStickyForceUpdate",
+        "Inv_CleanAfterDelete"
+      ],
+      "violations": {
+        "Inv_MultiBatchConsistency": [
+          "Init"
+        ],
+        "Inv_CachedEdgesFresh": [
+          "Init",
+          "LoadGraph(x=1, hasArgs=False)"
+        ],
+        "Inv_ScoreNeverCorrupted": [
+          "Init",
+          "LoadGraph(x=1, hasArgs=True)"
+        ],
+        "Inv_NoStickyForceUpdate": [
+          "Init",
+          "LoadGraph(x=1, hasArgs=False)",
+          "ScoreFallbackForceUpdate"
+        ]
+      }
+    },
+    {
+      "model_name": "TrainingPipeline.tla",
+      "mode": "SPEC",
+      "states_explored": 290,
+      "transitions_explored": 295,
+      "invariants_checked": [
+        "Inv_NoDataLeakage",
+        "Inv_NoLostGradients",
+        "Inv_AccumBounds",
+        "Inv_CheckpointSavedAfterFirstEpoch",
+        "Inv_CheckpointGraphClean",
+        "Inv_SchedulerExact"
+      ],
+      "violations": {}
+    }
+  ],
+  "relational": [
+    {
+      "check_id": "Alloy-A1..A5",
+      "description": "Batched DGLGraph assertions (NoCrossBatch, SelfLoop, Symmetry, BatchEdgePartition, MultiBatchConservation)",
+      "passed": true,
+      "evidence": "Exhaustively checked across 388 bounded graph instances (0 counterexamples)"
+    },
+    {
+      "check_id": "Alloy-A6",
+      "description": "ZeroSnapshotLeakage across batchedSubset trajectory splits",
+      "passed": true,
+      "evidence": "Exhaustively checked across 191 trajectory partitions (0 leakage)"
+    }
+  ],
+  "ast_audit": [
+    {
+      "check_id": "A-01",
+      "description": "euclidDistance_periodic lacks register_buffer",
+      "passed": true,
+      "evidence": "utils.py:euclidDistance_periodic"
+    },
+    {
+      "check_id": "A-02",
+      "description": "flattenInList(None) returns uninitialized torch.empty([1])",
+      "passed": true,
+      "evidence": "utils.py:flattenInList"
+    },
+    {
+      "check_id": "A-03",
+      "description": "main_parser.make() overwrites parser with None",
+      "passed": true,
+      "evidence": "utils.py:main_parser.make"
+    },
+    {
+      "check_id": "A-04",
+      "description": "edgeRefresh.createEdge caches pre-update graph before update_adjacency",
+      "passed": true,
+      "evidence": "graph_utils.py:createEdge call order=['loadGraph', 'update_adjacency', 'resetScores']"
+    },
+    {
+      "check_id": "A-05",
+      "description": "dynamicGNDEmodule.edgeInitialize binds `args` to `score` positionally",
+      "passed": true,
+      "evidence": "wrapper_modules.py:89 -> createEdge(gr, args)"
+    },
+    {
+      "check_id": "A-06",
+      "description": "radiusgraphEdge.reset_multiBatch omits updating scoreCalcModule.multiBatch",
+      "passed": true,
+      "evidence": "sample_modules.py:reset_multiBatch"
+    },
+    {
+      "check_id": "A-07",
+      "description": "radiusGraphEdge_noSelfLoop mutates distanceMatrix in-place",
+      "passed": true,
+      "evidence": "sample_modules.py:radiusGraphEdge_noSelfLoop"
+    },
+    {
+      "check_id": "A-08",
+      "description": "pAndLogit2KLdiv uses torch.tensor(...) detaching autograd",
+      "passed": true,
+      "evidence": "sample_modules.py:pAndLogit2KLdiv.forward"
+    },
+    {
+      "check_id": "A-09",
+      "description": "Duplicate --bm_levy CLI argument in both learning scripts",
+      "passed": true,
+      "evidence": "spring=2x, mcm=2x"
+    },
+    {
+      "check_id": "A-10",
+      "description": "init_SDEwrappers hardcodes N_batch_edgeUpdate=1",
+      "passed": true,
+      "evidence": "lines=[365, 399]"
+    },
+    {
+      "check_id": "A-11",
+      "description": "calcLoss references undefined `score_truth` when useScore=True",
+      "passed": true,
+      "evidence": "multitypedCollectiveMotion_utils.py:calcLoss"
+    },
+    {
+      "check_id": "A-12",
+      "description": "MCM reSimulate BrownianInterval uses N_dim instead of N_dim-1",
+      "passed": true,
+      "evidence": "multitypedCollectiveMotion_reSimulate.py:188"
+    },
+    {
+      "check_id": "A-13",
+      "description": "reSimulate scripts do not sync periodicLength to edgeConditionModule",
+      "passed": true,
+      "evidence": "spring & mcm reSimulate.py"
+    },
+    {
+      "check_id": "A-14",
+      "description": "makeGraphDataLoader hardcodes drop_last/shuffle/pin_memory",
+      "passed": true,
+      "evidence": "multitypedCollectiveMotion_utils.py:223-226"
+    },
+    {
+      "check_id": "A-15",
+      "description": "calcError notebooks alias single DGLGraph via list multiplication",
+      "passed": true,
+      "evidence": "notebooks=['harmonic_interaction_model_calcError.ipynb', 'mixed_species_model_calcError.ipynb']"
+    },
+    {
+      "check_id": "A-16",
+      "description": "useScore empty-score fallback leaves forceUpdate=True sticky",
+      "passed": true,
+      "evidence": "spring learn & mcm_utils.calcLoss"
+    }
+  ]
+}
